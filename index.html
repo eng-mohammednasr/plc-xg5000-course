@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كورس XG5000 من الصفر</title>
+<meta name="claude:search" content="كورس عربي تفاعلي لتعلم برمجة PLC من شركة LS ببرنامج XG5000. فيه دروس واختبارات ومحاكي Ladder تبني فيه الدوائر وتتصحح تلقائياً. XG5000 Arabic PLC ladder logic course with simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* layout: top status panel, grouped lesson rail on the right, one lesson card */
+:root{--bg:#edf1f5;--panel:#fff;--soft:#f5f7fa;--ink:#132231;--mute:#566778;--line:#d5dee6;--blue:#0b5cad;--onblue:#fff;--head:#0e2438;--headink:#eef5fc;--live:#0a8a4a;--livebg:#e0f4e8;--warn:#815200;--warnbg:#fff4d9;--bad:#b3261e;--glow:#ffd64a;--water:#3b97e0;
+--sans:"IBM Plex Sans Arabic",Tahoma,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1218;--panel:#131d26;--soft:#18242f;--ink:#e6eef5;--mute:#98aaba;--line:#2a3a48;--blue:#6ab5f7;--onblue:#07131d;--head:#101f2e;--headink:#eef5fc;--live:#4bd88a;--livebg:#10341f;--warn:#f3c45f;--warnbg:#33280d;--bad:#ff8b82;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1218;--panel:#131d26;--soft:#18242f;--ink:#e6eef5;--mute:#98aaba;--line:#2a3a48;--blue:#6ab5f7;--onblue:#07131d;--head:#101f2e;--headink:#eef5fc;--live:#4bd88a;--livebg:#10341f;--warn:#f3c45f;--warnbg:#33280d;--bad:#ff8b82;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);direction:rtl;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:auto;padding-block:16px 60px}
+header{background:var(--head);color:var(--headink);border-radius:14px;padding:20px 24px;border-bottom:4px solid var(--live)}
+header h1{margin:0;font-size:1.55rem;line-height:1.5;text-wrap:balance}header p{margin:2px 0 14px;opacity:.8}
+.bar{height:6px;background:#ffffff2e;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#4bd88a;width:0;transition:width .3s}
+.cols{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+nav{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+nav h5{margin:10px 8px 2px;font-size:.75rem;color:var(--mute)}
+nav a{color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:7px;font-size:.93rem}
+nav a:hover{background:var(--soft)}nav a.on{background:var(--blue);color:var(--onblue);font-weight:700}
+nav a.done::after{content:" ✓";color:var(--live);font-weight:700}nav a.on.done::after{color:inherit}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto;white-space:nowrap;align-items:center}nav h5{margin:0 6px}header{padding:16px}}
+main{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,30px);min-width:0}
+.kicker{font-size:.8rem;color:var(--mute)}
+main h2{margin:0 0 12px;font-size:1.5rem;line-height:1.5;text-wrap:balance}
+main h3{margin:28px 0 8px;font-size:1.12rem}h4{margin:18px 0 4px}
+.widget{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0 22px}.widget>h3{margin:0 0 10px;color:var(--blue)}
+code,kbd{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.9em}
+code{background:var(--soft);border-radius:4px;padding:0 4px}
+kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;background:var(--panel)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid var(--line);padding:6px 10px;text-align:start;vertical-align:top}th{background:var(--soft)}tr.hl td{background:var(--livebg);font-weight:700}
+.note{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:10px;margin:12px 0}.note code{background:none}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+button{cursor:pointer}button:hover{border-color:var(--blue)}button.pri,button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--onblue);font-weight:700}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tools,.pool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.push{min-width:100px;padding:10px 14px;user-select:none;touch-action:none;border-bottom-width:4px;font-weight:700}.push.on{background:var(--live);border-color:var(--live);color:var(--onblue);border-bottom-width:1px}
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;min-height:2.6em}.readout big{font:600 1.7rem var(--mono)}
+.hint{color:var(--mute);font-size:.9rem;margin:6px 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:0 10px;margin:2px;unicode-bidi:plaintext}.chip.ok{background:var(--livebg);border-color:var(--live)}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:6px 0}.sl input{padding:0;accent-color:var(--blue);width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:8px}.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none}a.card:hover{border-color:var(--blue)}.card small,.card span{color:var(--mute);font-size:.85rem}
+#find{width:100%}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;direction:ltr}.bits button{display:flex;flex-direction:column;align-items:center;padding:4px 0;font-family:var(--mono);line-height:1.4}.bits small{opacity:.65;font-size:.7rem}.bits button.on{background:var(--live);border-color:var(--live);color:var(--onblue)}
+.flowsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.flowsteps div{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}.flowsteps div.on{border-color:var(--live);background:var(--livebg)}
+.stage{direction:ltr;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.stage svg{width:100%;max-width:520px;height:auto}
+svg text{fill:var(--ink);font:13px var(--sans);text-anchor:middle}
+.wire{fill:none;stroke:var(--mute);stroke-width:3}.flow{fill:none;stroke:var(--live);stroke-width:5;stroke-dasharray:4 12;opacity:0}.run .flow{opacity:1;animation:flow var(--speed,.6s) linear infinite}@keyframes flow{to{stroke-dashoffset:-16}}
+.part{fill:var(--soft);stroke:var(--mute);stroke-width:2}.part.bad{fill:var(--bad)}.part.lit{fill:var(--live)}.dot{fill:var(--ink)}.arm{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.go{fill:var(--live)}.metal{fill:var(--mute);transition:transform .25s}.short{stroke:var(--bad);stroke-width:5;fill:none}
+#glow,.halo{fill:var(--glow);opacity:0}.led{fill:var(--line);stroke:var(--mute)}.led.lit,.act .led{fill:var(--live)}
+.beam{stroke:var(--bad);stroke-width:2;fill:none;stroke-dasharray:6 5}.water{stroke:var(--water);stroke-width:8;opacity:0;fill:none}.liquid{fill:var(--water);opacity:.75}.mark{stroke:var(--bad);stroke-dasharray:5 4}
+.act.p0 #mv{transform:translateY(14px);transition:.15s}.act.p1 #mv{transform:translateX(-18px)}.act.p1 #lv{transform:rotate(14deg);transform-origin:125px 85px}.act.p1 #wh{transform:translate(8px,14px)}.act.p2 #mv{transform:translateX(-24px)}.act.p3 #mv{transform:translateY(50px)}.act.p3 .beam{stroke-dasharray:2 14}.act.p4 .halo{opacity:.55}.act.p4 .lamp-b{fill:var(--glow)}.act.p5 #mv{transform:translateY(-35px)}.act.p5 .water{opacity:1}.act.p6 #rl{transform:rotate(-34deg);transform-origin:130px 60px}
+.en .part{fill:var(--livebg);stroke:var(--live);stroke-width:3}.blade{fill:var(--blue)}
+.sim{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--soft)}.sim .sim{margin:0}
+.io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;justify-content:flex-end;margin-bottom:6px}
+.inp{font-family:var(--mono);min-width:92px;user-select:none;touch-action:none;padding:8px;border-bottom-width:4px}.inp.on{background:var(--livebg);border-color:var(--live);color:var(--live)}
+.lamp{display:inline-block;font-family:var(--mono);border:2px solid var(--line);border-radius:20px;padding:4px 12px;background:var(--panel)}.lamp.on{background:var(--live);border-color:var(--live);color:var(--onblue)}
+.ladder{direction:ltr;overflow-x:auto;font-family:var(--mono);font-size:13px;margin:10px 0;background:var(--panel);border-radius:8px}
+.rung{display:flex;align-items:flex-start;min-width:max-content;width:100%;border-left:4px solid var(--ink);border-right:4px solid var(--ink);padding:6px 0}
+.br{display:flex;flex-direction:column;border-right:2px solid var(--line)}.row{display:flex;height:48px}.w{flex:1;min-width:14px;height:2px;margin-top:29px;background:var(--line)}
+.c{position:relative;width:78px;height:48px;text-align:center}.c b{position:absolute;top:0;left:0;right:0;font-weight:600;line-height:18px}.c i{position:absolute;top:19px;height:22px;width:4px;background:var(--mute)}.c i:nth-of-type(1){left:28px}.c i:nth-of-type(2){right:28px}.c u{position:absolute;top:29px;height:2px;width:28px;background:var(--line);left:0}.c u+u{left:auto;right:0}
+.c.nc::after{content:"";position:absolute;left:28px;top:29px;width:24px;height:2px;background:var(--mute);transform:rotate(-50deg)}.c.pass i,.c.pass.nc::after{background:var(--live)}.live{background:var(--live)!important}
+.out{border:2px solid var(--mute);border-radius:6px;margin:15px 8px 0 0;padding:2px 10px;white-space:nowrap}.out.pass{border-color:var(--live);background:var(--livebg);color:var(--live)}
+.scope{direction:ltr;overflow-x:auto}.scope small{color:var(--mute)}.scope svg{width:100%;min-width:320px;max-width:600px;display:block}.scope text{text-anchor:start;font:11px var(--mono)}.scope polyline{fill:none;stroke-width:2}.scope .i{stroke:var(--blue)}.scope .o{stroke:var(--live)}
+.edit{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;border:1px dashed var(--line);border-radius:8px;padding:8px;margin:8px 0 14px;align-items:center;font-family:var(--mono);font-size:13px;background:var(--panel)}.edit select,.edit input,.edit button{font-size:13px;padding:2px 4px}.edit input{width:64px}.grp{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:6px;padding:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}.q button{display:block;width:100%;text-align:start;margin:5px 0}.q button.ok{border-color:var(--live);background:var(--livebg)}.q button.no{border-color:var(--bad);color:var(--bad)}
+.chk label{display:flex;gap:8px;margin:4px 0}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+pre{direction:ltr;text-align:left;font-family:var(--mono);background:var(--soft);padding:12px;border-radius:10px;overflow-x:auto;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>كورس XG5000: تعلّم الـ PLC من الصفر</h1><p>اقرا، جرّب في المحاكي، حل الاختبار، وبعدين طبّق نفس الدايرة على XG5000.</p><div class="bar"><i id="prog"></i></div><small id="progt"></small></header>
+<div class="cols"><nav id="nav"></nav><main id="main"></main></div>
+</div>
+<script>
+const C=(d,nc)=>({d,nc:!!nc});
+const R=(br,tail,t,d,p)=>({br,tail,out:{t,d,p:p||0}});
+function newState(){return{bit:{},t:{},c:{}}}
+/* one PLC scan; rungs solved top to bottom, dt in ms */
+function scan(prog,s,dt){
+  return prog.map(r=>{
+    const pass=c=>c.nc?!s.bit[c.d]:!!s.bit[c.d];
+    const res=r.br.some(b=>b.every(pass))&&r.tail.every(pass);
+    const {t,d,p}=r.out;
+    if(t==="OUT")s.bit[d]=res;
+    else if(t==="SET"){if(res)s.bit[d]=true}
+    else if(t==="RST"){if(res){s.bit[d]=false;if(s.t[d])s.t[d].v=0;if(s.c[d])s.c[d].v=0}}
+    else if(t==="TON"){const x=s.t[d]||(s.t[d]={v:0});x.v=res?Math.min(x.v+dt,p*100):0;s.bit[d]=res&&x.v>=p*100}
+    else if(t==="TOFF"){const x=s.t[d]||(s.t[d]={v:0});if(res){x.v=0;s.bit[d]=true}else if(s.bit[d]){x.v+=dt;if(x.v>=p*100)s.bit[d]=false}}
+    else if(t==="CTU"){const x=s.c[d]||(s.c[d]={v:0,last:false});if(res&&!x.last)x.v++;x.last=res;s.bit[d]=x.v>=p}
+    return res;
+  });
+}
+
+</script>
+<script>
+const P0="P00000",P1="P00001",P2="P00002",Y0="P00040",Y1="P00041",Y2="P00042",M0="M00000",T0="T0000",T1="T0001",T2="T0002",C0="C0000";
+const q=(t,o,a,e)=>({t,o,a,e});
+const LESSONS=[
+{id:"l0",n:"0. قبل ما تبدأ",h:`
+<h2>إيه اللي لازم تكون عارفه؟</h2>
+<p>مش محتاج تكون مبرمج. محتاج الأساسيات دي، وعلّم على اللي عندك:</p>
+<div class="chk" data-chk>
+<label><input type="checkbox">تستخدم Windows: تثبّت برنامج وتحفظ ملف</label>
+<label><input type="checkbox">أساسيات الكهرباء: جهد، تيار، مقاومة، قانون أوم، الفرق بين AC و DC</label>
+<label><input type="checkbox">مكونات التحكم: Push Button، مفتاح، ريليه، كونتاكتور، أوفرلود، لمبة بيان</label>
+<label><input type="checkbox">الفرق بين التلامس المفتوح NO والمغلق NC</label>
+<label><input type="checkbox">الحساسات: Limit switch وحساسات القرب والضوئية</label>
+<label><input type="checkbox">المنطق: AND و OR و NOT</label>
+<label><input type="checkbox">الأعداد: ثنائي (Binary) وست عشري (Hex)</label>
+<label><input type="checkbox">قراءة دايرة كنترول بسيطة (تشغيل وإيقاف موتور)</label>
+</div>
+<h3>ملخص سريع للي ناقصك</h3>
+<details><summary>NO و NC</summary><p><b>NO</b> (Normally Open): مفتوح وانت سايبه، ويوصّل لما تضغط. <b>NC</b> (Normally Closed): موصّل وانت سايبه، ويفصل لما تضغط. زرار الإيقاف في الواقع بيتوصل NC عشان لو السلك اتقطع الماكينة تقف.</p></details>
+<details><summary>الريليه والكونتاكتور</summary><p>ملف (Coil) لما يوصله كهرباء يغيّر حالة تلامسات. الريليه لأحمال التحكم الصغيرة، والكونتاكتور لأحمال القدرة زي المواتير.</p></details>
+<details><summary>المنطق</summary><p>تلامسين على التوالي = AND (لازم الاتنين). على التوازي = OR (أي واحد). تلامس NC = NOT.</p></details>
+<details><summary>Hex</summary><p>العد: 0 إلى 9 وبعدين A B C D E F. عشان كده بعد <code>P0000F</code> ييجي <code>P00010</code>.</p></details>
+<h3>الأدوات</h3>
+<ul><li>جهاز Windows وعليه XG5000 (مجاني).</li><li>PLC حقيقي <b>مش ضروري</b> في البداية، المحاكي XG-SIM يكفي.</li><li>كشكول تكتب فيه جدول المداخل والمخارج لكل تمرين.</li></ul>
+<h3>خطة مقترحة (4 أسابيع، ساعة في اليوم)</h3>
+<div class="tbl"><table><tr><th>الأسبوع</th><th>الدروس</th></tr><tr><td>1</td><td>0 إلى 3 (أساسيات، تثبيت، عناوين)</td></tr><tr><td>2</td><td>4 و 5 ومعمل التمارين 1 إلى 4</td></tr><tr><td>3</td><td>6 إلى 8 والتمارين 5 و 6</td></tr><tr><td>4</td><td>9 و 10 والمشاريع</td></tr></table></div>`,
+qz:[q("زرار NC وانت مش ضاغط عليه:",["موصّل","فاصل"],0,"Normally Closed يعني حالته الطبيعية مغلق."),q("تلامسين على التوازي يمثلوا:",["AND","OR","NOT"],1,"أي طريق منهم يكفي."),q("الرقم اللي بعد F في الـ Hex:",["G","10","100"],1,"F تساوي 15 وبعدها 10 (يعني 16).")]},
+{id:"l1",n:"1. يعني إيه PLC",h:`
+<h2>الـ PLC ودورة المسح</h2>
+<p>الـ PLC كمبيوتر صناعي بيقرا المداخل، ينفذ برنامجك، ويشغّل المخارج. بدل ما تغيّر توصيل دايرة الكنترول بالأسلاك، بتغيّر البرنامج.</p>
+<div class="tbl"><table><tr><th>الجزء</th><th>وظيفته</th></tr><tr><td>Power Supply</td><td>تغذية الوحدة</td></tr><tr><td>CPU</td><td>تنفيذ البرنامج وتخزينه</td></tr><tr><td>Inputs</td><td>أزرار وحساسات</td></tr><tr><td>Outputs</td><td>ريليهات، لمبات، فالفات (Relay أو Transistor)</td></tr><tr><td>Communication</td><td>USB / RS-232 / Ethernet للبرمجة والشاشات</td></tr></table></div>
+<h3>Scan Cycle</h3>
+<p>الـ CPU بيلف في الدورة دي باستمرار، كل لفة غالباً ميلي ثواني:</p>
+<ol><li>يقرا كل المداخل ويحفظ صورتها في الذاكرة.</li><li>ينفذ البرنامج من فوق لتحت، ومن الشمال لليمين.</li><li>يحدّث المخارج.</li></ol>
+<div class="note">ترتيب السطور (Rungs) مهم، لأن السطر اللي تحت بيشوف نتيجة اللي فوق في نفس اللفة.</div>
+<h3>عيلة LS اللي هتقابلها</h3>
+<p><b>XGB</b> وحدات صغيرة مدمجة (زي XBC و XEC)، و <b>XGK / XGI</b> وحدات أكبر بموديولات. أنواع XGK و XBC بتستخدم عناوين <code>P, M</code>، وأنواع XGI و XEC بتستخدم عناوين IEC زي <code>%IX0.0.0</code>. الكورس ده على <b>XBC</b> لأنه الأسهل للبداية. لو معملك فيه جهاز تاني، المنطق واحد والعناوين بس بتختلف.</p>`,
+qz:[q("أول خطوة في الـ Scan:",["تحديث المخارج","قراءة المداخل","تنفيذ البرنامج"],1,"قراءة ثم تنفيذ ثم إخراج."),q("البرنامج بيتنفذ:",["من فوق لتحت","كل السطور في نفس اللحظة"],0,"عشان كده الترتيب بيفرق.")]},
+{id:"l2",n:"2. التثبيت وأول مشروع",h:`
+<h2>تثبيت XG5000 وعمل مشروع</h2>
+<ol><li>نزّل أحدث إصدار من موقع <a href="https://www.ls-electric.com" target="_blank" rel="noopener">LS Electric</a> أو من <a href="https://www.automationdirect.com/support/software-downloads?itemcode=XG5000" target="_blank" rel="noopener">صفحة AutomationDirect</a>.</li>
+<li>ثبّته كمسؤول (Run as administrator) ووافق على تثبيت درايفر الـ USB لو طلبه.</li>
+<li>من القائمة: <code>Project → New Project</code>.</li>
+<li>اكتب اسم المشروع، واختار CPU Series = XGB، ونوع الـ CPU (مثلاً <code>XBC-DR32H</code>)، ولغة البرنامج <b>LD</b> (Ladder).</li></ol>
+<h3>شاشة البرنامج</h3>
+<div class="tbl"><table><tr><th>المكان</th><th>فيه إيه</th></tr><tr><td>Project window</td><td>شجرة المشروع: البارامترات، المتغيرات، البرامج</td></tr><tr><td>LD editor</td><td>مكان رسم السطور</td></tr><tr><td>Toolbox</td><td>أيقونات التلامسات والملفات</td></tr><tr><td>Message window</td><td>أخطاء الفحص، ودبل كليك على الخطأ يوديك لمكانه</td></tr></table></div>
+<p>لو قفلت نافذة بالغلط: <code>Window → Reset Window Layout</code>.</p>
+<h3>التعليقات</h3>
+<p>سمّي كل عنوان من أول يوم (مثلاً <code>P00000 = START</code>). برنامج من غير أسماء بيتنسي بعد أسبوع.</p>`,
+qz:[q("اللغة اللي هنبدأ بيها:",["ST","LD","SFC"],1,"Ladder Diagram أقرب لدواير الكنترول."),q("البرنامج بيشتغل على:",["Windows","Android"],0,"XG5000 برنامج Windows.")]},
+{id:"l3",n:"3. العناوين والذاكرة",h:`
+<h2>مناطق الذاكرة (XBC)</h2>
+<div class="tbl"><table><tr><th>الرمز</th><th>إيه هو</th><th>مثال</th></tr>
+<tr><td><code>P</code></td><td>المداخل والمخارج الفعلية</td><td><code>P00000</code> مدخل، <code>P00040</code> خرج</td></tr>
+<tr><td><code>M</code></td><td>ريليهات داخلية (Bits مساعدة)</td><td><code>M00000</code></td></tr>
+<tr><td><code>K</code></td><td>زي M بس بتحتفظ بحالتها بعد فصل الكهرباء</td><td><code>K00000</code></td></tr>
+<tr><td><code>T</code></td><td>التايمرات</td><td><code>T0000</code></td></tr>
+<tr><td><code>C</code></td><td>العدادات</td><td><code>C0000</code></td></tr>
+<tr><td><code>D</code></td><td>سجلات أرقام (16 bit)</td><td><code>D00000</code></td></tr>
+<tr><td><code>F</code></td><td>Flags جاهزة من النظام</td><td><code>F00099</code> دايماً ON، <code>F00093</code> نبضة كل ثانية</td></tr></table></div>
+<h3>ترقيم P</h3>
+<p>في <code>P0004A</code> مثلاً: <code>0004</code> رقم الكلمة (Word)، و <code>A</code> رقم البت من 0 إلى F. كل كلمة 16 نقطة. في XBC الأساسية المداخل بتبدأ من <code>P00000</code> والمخارج من <code>P00040</code>.</p>
+<div class="note">راجع I/O parameter ودليل الموديل بتاعك قبل التوصيل، لأن العنوان بيعتمد على تركيب الوحدات.</div>`,
+qz:[q("عنوان بيحتفظ بحالته بعد فصل الكهرباء:",["M","K","P"],1,"K = Keep."),q("بعد P0000F ييجي:",["P00010","P0000G"],0,"الترقيم Hex."),q("في XBC أول خرج:",["P00000","P00040"],1,"")]},
+{id:"l4",n:"4. التلامسات والخرج",h:`
+<h2>أول Ladder</h2>
+<div class="tbl"><table><tr><th>العنصر</th><th>اختصاره في XG5000</th></tr>
+<tr><td>تلامس مفتوح <code>-| |-</code></td><td><kbd>F3</kbd></td></tr><tr><td>تلامس مغلق <code>-|/|-</code></td><td><kbd>F4</kbd></td></tr>
+<tr><td>خط أفقي / رأسي</td><td><kbd>F5</kbd> / <kbd>F6</kbd></td></tr><tr><td>ملف خرج <code>-( )-</code></td><td><kbd>F9</kbd></td></tr>
+<tr><td>تعليمة (تايمر، عداد، MOV)</td><td><kbd>F10</kbd></td></tr><tr><td>توازي مفتوح / مغلق</td><td><kbd>Ctrl</kbd>+<kbd>3</kbd> / <kbd>Ctrl</kbd>+<kbd>4</kbd></td></tr>
+<tr><td>مد خط لآخر السطر</td><td><kbd>Shift</kbd>+<kbd>F8</kbd></td></tr><tr><td>رجوع لوضع التحديد</td><td><kbd>Esc</kbd></td></tr></table></div>
+<p>الخطوات: حط المؤشر على أول خانة، اضغط <kbd>F3</kbd>، اكتب <code>P00000</code> و Enter، وبعدين <kbd>F9</kbd> واكتب <code>P00040</code>.</p>
+<h3>جرّب: AND و NOT</h3><p>اللمبة تنور لما <code>P00000</code> ON و <code>P00001</code> مش ON.</p><div data-sim="and"></div>
+<h3>جرّب: OR</h3><div data-sim="or"></div>
+<div class="note">متكتبش نفس ملف الخرج OUT في سطرين (Double coil). آخر سطر هو اللي هيكسب وهتتلخبط.</div>`,
+qz:[q("اختصار التلامس المغلق:",["F3","F4","F9"],1,""),q("تلامس NC لعنوان P00001 بيوصّل لما البت يكون:",["ON","OFF"],1,"هو عكس حالة البت.")]},
+{id:"l5",n:"5. التثبيت و SET/RST",h:`
+<h2>التثبيت الذاتي (Self-holding)</h2>
+<p>أشهر دايرة في الكنترول: ضغطة على Start تشغّل، وتفضل شغالة لحد Stop. السر إن الخرج نفسه متوصل توازي مع زرار Start.</p><p>اضغط <code>P00000</code> وسيبه، وبعدين اضغط <code>P00001</code>.</p><div data-sim="hold"></div>
+<h3>SET و RST</h3><p><code>SET</code> (<kbd>Shift</kbd>+<kbd>F3</kbd>) يشغّل البت ويفضل شغال. <code>RST</code> (<kbd>Shift</kbd>+<kbd>F4</kbd>) يطفيه. لو الاتنين شغالين، السطر الأخير هو اللي يكسب.</p><div data-sim="sr"></div>
+<h3>Interlock (منع التعارض)</h3><p>موتور يمين وشمال: ممنوع الاتنين مع بعض. حط NC من كل خرج في سطر التاني.</p><div data-sim="lock"></div>
+<div class="note">في الماكينة الحقيقية لازم Interlock كهربائي بين الكونتاكتورين كمان، وزرار طوارئ بيفصل بالأسلاك مش بالبرنامج بس.</div>
+<h3>Edge (نبضة لمرة واحدة)</h3><p><kbd>Shift</kbd>+<kbd>F1</kbd> تلامس يوصّل لفة واحدة عند التحول من OFF إلى ON، و <kbd>Shift</kbd>+<kbd>F2</kbd> عند التحول من ON إلى OFF.</p>`,
+qz:[q("إيه اللي بيخلي الدايرة تفضل شغالة؟",["تلامس من الخرج توازي مع Start","تلامس NC من Start"],0,""),q("عشان تمنع خرجين مع بعض:",["Interlock","Timer"],0,"")]},
+{id:"l6",n:"6. التايمرات",h:`
+<h2>التايمرات</h2>
+<div class="tbl"><table><tr><th>التعليمة</th><th>سلوكها</th></tr>
+<tr><td><code>TON</code></td><td>On delay: يستنى المدة بعد ما الشرط يتحقق وبعدين يشتغل</td></tr>
+<tr><td><code>TOFF</code></td><td>Off delay: يشتغل فوراً، ولما الشرط يختفي يستنى المدة ويفصل</td></tr>
+<tr><td><code>TMR</code></td><td>تراكمي: بيحتفظ بالزمن لو الشرط فصل، ويتصفر بـ RST</td></tr>
+<tr><td><code>TMON</code></td><td>Monostable: نبضة بمدة ثابتة</td></tr>
+<tr><td><code>TRTG</code></td><td>زي TMON بس كل نبضة جديدة تعيد العد</td></tr></table></div>
+<p>تكتبها في XG5000 بـ <kbd>F10</kbd>: <code>TON T0000 50</code>. على تايمر 100ms القيمة 50 معناها 5 ثواني. راجع Basic Parameter تعرف مدى كل تايمر (100ms أو 10ms أو 1ms).</p>
+<h3>TON: ثبّت المدخل 3 ثواني</h3><div data-sim="ton"></div>
+<h3>TOFF: مروحة تفضل شغالة بعد الإطفاء</h3><div data-sim="toff"></div>
+<h3>Flasher (لمبة بترمش)</h3><div data-sim="flash"></div>`,
+qz:[q("TON T0000 20 على تايمر 100ms يساوي:",["20 ثانية","2 ثانية","0.2 ثانية"],1,"20 × 0.1."),q("لمبة تفضل منورة 10 ثواني بعد ما تسيب المفتاح:",["TON","TOFF"],1,"")]},
+{id:"l7",n:"7. العدادات",h:`
+<h2>العدادات</h2>
+<div class="tbl"><table><tr><th>التعليمة</th><th>سلوكها</th></tr><tr><td><code>CTU</code></td><td>يعد لفوق، ويشتغل تلامسه لما يوصل القيمة</td></tr><tr><td><code>CTD</code></td><td>يعد لتحت</td></tr><tr><td><code>CTUD</code></td><td>لفوق ولتحت بمدخلين</td></tr><tr><td><code>CTR</code></td><td>دائري: يرجع للصفر بعد القيمة</td></tr></table></div>
+<p>العداد بيعد عند <b>الصعود من OFF إلى ON</b> بس. اكتب <code>CTU C0000 5</code>، وصفّره بـ <code>RST C0000</code>.</p>
+<p>اضغط <code>P00000</code> خمس مرات، وصفّر بـ <code>P00001</code>.</p><div data-sim="ctu"></div>
+<div class="note">لو الإشارة أسرع من زمن الـ Scan، العداد العادي هيفوّت نبضات. ساعتها استخدم High Speed Counter.</div>`,
+qz:[q("العداد بيزيد:",["طول ما المدخل ON","مرة مع كل تحول من OFF لـ ON"],1,""),q("لتصفير العداد:",["RST C0000","SET C0000"],0,"")]},
+{id:"l8",n:"8. الأرقام والمقارنة",h:`
+<h2>التعامل مع البيانات</h2><p>لما تحتاج تخزن أرقام (عدد قطع، قيمة حساس) استخدم <code>D</code>.</p>
+<div class="tbl"><table><tr><th>التعليمة</th><th>المعنى</th></tr>
+<tr><td><code>MOV 100 D00000</code></td><td>حط 100 في D00000</td></tr><tr><td><code>ADD D00000 D00001 D00002</code></td><td>D2 = D0 + D1</td></tr>
+<tr><td><code>SUB</code> / <code>MUL</code> / <code>DIV</code></td><td>طرح / ضرب / قسمة</td></tr><tr><td><code>INC D00000</code></td><td>زوّد 1</td></tr>
+<tr><td><code>&gt;= D00000 50</code></td><td>تلامس يوصّل لو D0 أكبر من أو يساوي 50 (وكمان <code>= , &lt; , &lt;= , &gt;</code>)</td></tr></table></div>
+<div class="note">من غير P في الآخر التعليمة بتتنفذ كل Scan طول ما الشرط ON، فـ <code>INC</code> هتزود آلاف المرات. استخدم <code>INCP</code> أو <code>ADDP</code> عشان تتنفذ مرة واحدة.</div>
+<h3>مثال: خزان</h3><pre>|--[ &lt;  D00000 20 ]----------( SET P00040 )   تشغيل الطلمبة
+|--[ >= D00000 80 ]----------( RST P00040 )   إيقافها</pre>
+<p>D00000 هنا مستوى المياه. الفرق بين 20 و 80 (Hysteresis) بيمنع الطلمبة تشتغل وتفصل ورا بعض. الحساس الأنالوج محتاج موديول A/D.</p>`,
+qz:[q("INC بدون P والشرط ON ثانية كاملة:",["تزود 1","تزود مرة كل Scan"],1,""),q("التلامس >= D00000 50 يوصّل لو D0 = 50؟",["أيوه","لأ"],0,"")]},
+{id:"l9",n:"9. المحاكاة والتنزيل",h:`
+<h2>المحاكي XG-SIM</h2>
+<ol><li>خلّص البرنامج وشغّل فحص البرنامج، وصلّح أي أخطاء في Message window.</li><li><code>Tools → Start Simulator</code>، ووافق على كتابة البرنامج للمحاكي.</li><li>حوّل الوضع إلى RUN من قائمة <code>Online → Change Mode</code>.</li><li>شغّل <code>Monitor → Start Monitoring</code> لو مش شغال.</li><li>دبل كليك على تلامس عشان تغيّر قيمته ON/OFF وتتابع الدايرة.</li></ol>
+<h3>على PLC حقيقي</h3>
+<ol><li><code>Online → Connection Settings</code> واختار USB أو RS-232.</li><li><code>Online → Connect</code> ثم <code>Write</code> (برنامج وبارامترات).</li><li>حوّل إلى RUN وابدأ المراقبة.</li></ol>
+<div class="note">قبل Write أو RUN على ماكينة حقيقية اتأكد إن مفيش حد قريب من أجزاء متحركة. ولو الجهاز فيه برنامج قديم، اعمل Read واحفظ نسخة الأول.</div>
+<h3>لما حاجة متشتغلش</h3><ol><li>لمبة المدخل على الجهاز منورة؟ لو لأ المشكلة في التوصيل.</li><li>في المراقبة، السطر متوصل لحد فين؟</li><li>الخرج متكرر في سطر تاني؟</li><li>لمبة الخرج منورة والحمل واقف؟ افحص تغذية الحمل والفيوز.</li><li>لمبة ERR؟ شوف <code>Online → Error/Warning</code>.</li></ol>`,
+qz:[q("المحاكي محتاج PLC حقيقي؟",["أيوه","لأ"],1,""),q("قبل ما تكتب على PLC فيه برنامج قديم:",["خد نسخة بـ Read","امسحه على طول"],0,"")]},
+{id:"l10",n:"10. التوصيل العملي",h:`
+<h2>توصيل المداخل والمخارج</h2>
+<h3>المداخل</h3><p>غالباً 24V DC ولها طرف مشترك <code>COM</code>. حسب توصيل الـ COM تشتغل Sink أو Source.</p>
+<div class="tbl"><table><tr><th>الحساس</th><th>خرجه</th><th>COM المدخل يتوصل على</th></tr><tr><td>PNP</td><td>+24V</td><td>0V</td></tr><tr><td>NPN</td><td>0V</td><td>+24V</td></tr></table></div>
+<h3>المخارج</h3><div class="tbl"><table><tr><th>Relay</th><th>Transistor</th></tr><tr><td>AC أو DC، أبطأ، وله عمر ميكانيكي</td><td>DC بس، سريع، ينفع للنبضات والـ PWM</td></tr></table></div>
+<p>متشغلش موتور من خرج الـ PLC مباشرة. الخرج يشغّل ريليه أو كونتاكتور.</p>
+<div class="note">افصل الكهرباء قبل أي توصيل، وأي شغل على 220V يكون تحت إشراف شخص مؤهل. زرار الطوارئ يفصل القدرة بالأسلاك. راجع مخطط الأطراف في دليل الموديل.</div>`,
+qz:[q("حساس PNP، الـ COM على:",["0V","+24V"],0,""),q("للنبضات السريعة تختار خرج:",["Relay","Transistor"],1,"")]},
+{id:"lab",n:"معمل التمارين",h:`
+<h2>معمل التمارين</h2><p>ابني الدايرة بنفسك، شغّلها بالأزرار، واضغط <b>صحّح</b>. المصحح بيجرب برنامجك على سيناريو كامل.</p>
+<p>كل سطر: فرع أو أكتر (توازي)، وبعدهم تلامسات توالي، وفي الآخر الخرج. رمز <code>/</code> معناه NC.</p><div data-lab></div>`,qz:[]},
+{id:"pr",n:"المشاريع",h:`
+<h2>مشاريع التخرج من الكورس</h2><p>لكل مشروع: اكتب جدول I/O، ارسم الحل بنفسك، جربه على XG-SIM، وبعدين قارن.</p>
+<h3>1. إشارة مرور</h3><p>أحمر 5 ثواني، أخضر 5، أصفر 2، وتتكرر.</p><details><summary>الحل شغال</summary><div data-sim="traffic"></div></details>
+<h3>2. جراج 10 عربيات</h3><p>حساس دخول وحساس خروج، ولمبة FULL.</p><details><summary>تلميح</summary><p>استخدم <code>CTUD</code> بقيمة 10، مدخل للعد لفوق ومدخل لتحت. أو <code>INCP</code> و <code>DECP</code> على D ومقارنة <code>&gt;= D00000 10</code>.</p></details>
+<h3>3. سير تعبئة</h3><p>السير يمشي، الحساس يكشف الزجاجة فيقف، الفالف يملا 3 ثواني، وبعدين السير يكمل. وعد 12 زجاجة للكرتونة.</p><details><summary>تلميح</summary><p>M للتشغيل بتثبيت ذاتي. حساس الزجاجة + NC تايمر انتهى = وقوف السير وفتح الفالف و <code>TON T0000 30</code>. العداد على حساس الزجاجة.</p></details>
+<h3>4. تشغيل موتور Star / Delta</h3><details><summary>تلميح</summary><p>Main + Star، وبعد <code>TON</code> افصل Star، استنى تايمر صغير، وشغّل Delta، مع Interlock بين Star و Delta.</p></details>`,qz:[]},
+{id:"ref",n:"مرجع سريع",h:`
+<h2>مرجع سريع ومصادر</h2>
+<div class="tbl"><table><tr><th>عايز</th><th>استخدم</th></tr><tr><td>تشغيل وإيقاف بزرارين</td><td>تثبيت ذاتي أو SET/RST</td></tr><tr><td>تأخير تشغيل</td><td><code>TON</code></td></tr><tr><td>تأخير فصل</td><td><code>TOFF</code></td></tr><tr><td>عد قطع</td><td><code>CTU</code> + <code>RST</code></td></tr><tr><td>منع تعارض</td><td>NC متبادل</td></tr><tr><td>تنفيذ مرة واحدة</td><td>Edge أو تعليمة بحرف P</td></tr></table></div>
+<h3>مصطلحات</h3><p>Rung = سطر، Coil = ملف، Contact = تلامس، Scan = دورة مسح، Latch = تثبيت، Preset = القيمة المطلوبة، Download/Write = كتابة على الجهاز.</p>
+<h3>مصادر رسمية للتعمق</h3><ul>
+<li><a href="https://cdn.automationdirect.com/static/helpfiles/ls_plc/Content/C_ProcedureTopics/LP307-1.htm" target="_blank" rel="noopener">اختصارات الـ Ladder في XG5000</a></li>
+<li><a href="https://cdn.automationdirect.com/static/manuals/lselectric/xg5000usermanual.pdf" target="_blank" rel="noopener">دليل XG5000 (نسخة XGI/XGR/XEC)</a></li>
+<li><a href="https://baa.vn/document/xbc-and-xec-h-series-ls-plc-loai-hieu-suat-cao-6756-manual.pdf" target="_blank" rel="noopener">دليل وحدات XBC / XBM</a></li></ul>
+<p>للتعليمات بالتفصيل دور على دليل <b>XGK/XGB Instructions &amp; Programming</b>.</p>`,qz:[]}
+];
+const SIMS={
+and:[R([[C(P0)]],[C(P1,1)],"OUT",Y0)],
+or:[R([[C(P0)],[C(P1)]],[],"OUT",Y0)],
+hold:[R([[C(P0)],[C(Y0)]],[C(P1,1)],"OUT",Y0)],
+sr:[R([[C(P0)]],[],"SET",Y0),R([[C(P1)]],[],"RST",Y0)],
+lock:[R([[C(P0)],[C(Y0)]],[C(P2,1),C(Y1,1)],"OUT",Y0),R([[C(P1)],[C(Y1)]],[C(P2,1),C(Y0,1)],"OUT",Y1)],
+ton:[R([[C(P0)]],[],"TON",T0,30),R([[C(T0)]],[],"OUT",Y0)],
+toff:[R([[C(P0)]],[],"TOFF",T0,30),R([[C(T0)]],[],"OUT",Y0)],
+flash:[R([[C(P0)]],[C(T1,1)],"TON",T0,5),R([[C(T0)]],[],"TON",T1,5),R([[C(T0)]],[],"OUT",Y0)],
+ctu:[R([[C(P0)]],[],"CTU",C0,5),R([[C(P1)]],[],"RST",C0),R([[C(C0)]],[],"OUT",Y0)],
+traffic:[R([[C(T2,1)]],[],"TON",T0,50),R([[C(T0)]],[],"TON",T1,50),R([[C(T1)]],[],"TON",T2,20),R([[C(T0,1)]],[],"OUT",Y0),R([[C(T0)]],[C(T1,1)],"OUT",Y2),R([[C(T1)]],[],"OUT",Y1)]
+};
+const NAMES={traffic:{P00040:"أحمر",P00041:"أصفر",P00042:"أخضر"}};
+/* step: [inputs on, run ms, expected outputs on] ; all checked outputs listed in out */
+const CH=[
+{t:"1. AND",d:"P00040 ينور لما P00000 و P00001 يبقوا ON مع بعض.",out:[Y0],s:[["",300,""],["0",300,""],["1",300,""],["01",300,"0"],["",300,""]]},
+{t:"2. OR",d:"P00040 ينور لو P00000 أو P00001.",out:[Y0],s:[["",300,""],["0",300,"0"],["",300,""],["1",300,"0"],["01",300,"0"],["",300,""]]},
+{t:"3. تشغيل وإيقاف",d:"P00000 زرار Start و P00001 زرار Stop (ضغطات لحظية). P00040 يفضل شغال بعد ما تسيب Start.",out:[Y0],s:[["",300,""],["0",300,"0"],["",300,"0"],["1",300,""],["",300,""],["01",300,""]]},
+{t:"4. يمين وشمال",d:"P00000 يشغل P00040 (يمين)، P00001 يشغل P00041 (شمال)، P00002 إيقاف. الاتنين بتثبيت وممنوع يشتغلوا مع بعض.",out:[Y0,Y1],s:[["0",300,"0"],["",300,"0"],["1",300,"0"],["",300,"0"],["2",300,""],["1",300,"1"],["",300,"1"],["0",300,"1"],["2",300,""]]},
+{t:"5. تأخير 3 ثواني",d:"P00040 ينور بعد 3 ثواني من تثبيت P00000، ويطفي أول ما تفصله.",out:[Y0],s:[["0",2500,""],["0",1000,"0"],["",300,""],["0",2000,""]]},
+{t:"6. عد 5 قطع",d:"بعد 5 نبضات على P00000 ينور P00040. و P00001 يصفّر.",out:[Y0],s:[["0",200,""],["",200,""],["0",200,""],["",200,""],["0",200,""],["",200,""],["0",200,""],["",200,""],["0",200,"0"],["",200,"0"],["1",200,""],["",200,""],["0",200,""]]}
+];
+const PIN={0:P0,1:P1,2:P2},POUT={0:Y0,1:Y1};
+function grade(prog,ch){const s=newState();for(let i=0;i<ch.s.length;i++){const[inp,ms,exp]=ch.s[i];[0,1,2].forEach(k=>s.bit[PIN[k]]=inp.includes(k));for(let e=0;e<ms;e+=100)scan(prog,s,100);for(const o of ch.out){const k=o===Y0?"0":"1";if(!!s.bit[o]!==exp.includes(k))return{ok:false,step:i+1,inp:[...inp].map(x=>PIN[x]),o,want:exp.includes(k)}}}return{ok:true}}
+
+</script>
+<script>
+const F=[
+{id:"f1",n:"أ. الكمبيوتر و Windows",h:`
+<h2>الكمبيوتر و Windows على قد الكورس</h2>
+<h3>ملف وفولدر</h3><p><b>الملف</b> حاجة محفوظة (برنامج PLC، صورة، ورقة). <b>الفولدر</b> علبة بتجمع ملفات. اعمل فولدر اسمه <code>PLC</code> واحفظ فيه كل تمارينك.</p>
+<h3>الامتداد</h3><p>الحروف اللي بعد النقطة في اسم الملف بتقول نوعه: <code>setup.exe</code> برنامج بيتثبت، و <code>.zip</code> ملف مضغوط لازم تفكه الأول (كليك يمين ثم Extract All).</p>
+<h3>تثبيت برنامج</h3><ol><li>نزّل الملف، هتلاقيه غالباً في فولدر Downloads.</li><li>لو مضغوط، فكه.</li><li>كليك يمين على ملف التثبيت ثم Run as administrator.</li><li>دوس Next لحد Finish.</li></ol>
+<h3>اختصارات هتستخدمها</h3><div class="tbl"><table><tr><th>الاختصار</th><th>بيعمل</th></tr><tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>حفظ</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>تراجع</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>نسخ / لصق</td></tr></table></div>`,
+qz:[q("ملف zip تعمل فيه إيه الأول؟",["تفكه","تمسحه"],0,""),q("اختصار الحفظ:",["Ctrl+Z","Ctrl+S"],1,"S من Save.")]},
+{id:"f2",n:"ب. الكهرباء",h:`
+<h2>الكهرباء من أولها</h2>
+<p>تخيّل ماسورة مية:</p>
+<div class="tbl"><table><tr><th>الكهرباء</th><th>في المية</th><th>الوحدة</th></tr><tr><td><b>الجهد V</b></td><td>الضغط اللي بيزق</td><td>فولت (V)</td></tr><tr><td><b>التيار I</b></td><td>كمية المية الماشية</td><td>أمبير (A)</td></tr><tr><td><b>المقاومة R</b></td><td>ضيق الماسورة</td><td>أوم (Ω)</td></tr></table></div>
+<h3>الدايرة</h3><p>التيار مبيمشيش غير في <b>طريق مقفول</b>: يطلع من المصدر، يعدي على المفتاح، ثم الحمل (لمبة)، ويرجع للمصدر. لو الطريق اتقطع في أي حتة، مفيش تيار.</p>
+<pre>+24V ----[ مفتاح ]----( لمبة )---- 0V</pre>
+<p><b>Short circuit</b> (قصر): الموجب يلمس السالب من غير حمل، فيعدي تيار ضخم. عشان كده بنحط <b>فيوز</b> أو قاطع.</p>
+<h3>قانون أوم</h3><p><code>I = V / R</code> يعني الجهد يزيد فالتيار يزيد، والمقاومة تزيد فالتيار يقل. والقدرة <code>P = V × I</code> بالوات.</p>
+
+<h3>AC و DC</h3><p><b>DC</b> تيار مستمر في اتجاه واحد، ليه موجب وسالب (بطارية، و 24V بتاعة الحساسات). <b>AC</b> تيار متردد بيغيّر اتجاهه، زي كهربا البيت في مصر: 220V و 50Hz.</p>
+<p>في لوحة الـ PLC هتلاقي الاتنين: 220V AC للتغذية والأحمال الكبيرة، و 24V DC للأزرار والحساسات.</p>
+<div class="note">220V ممكن تموّت. متجربش على كهربا البيت. اتمرن بـ 24V وتحت إشراف شخص فاهم، وافصل المصدر قبل ما تلمس أي سلك.</div>`,
+qz:[q("التيار يمشي لما الدايرة:",["مقفولة","مفتوحة"],0,""),q("12V على مقاومة 6Ω، التيار:",["72A","2A","0.5A"],1,"12 ÷ 6."),q("كهربا البيت:",["AC","DC"],0,"")]},
+{id:"f3",n:"ج. مكونات اللوحة",h:`
+<h2>الحاجات اللي هتتوصل بالـ PLC</h2>
+<p>قسّمها نوعين: حاجة <b>بتدي أمر أو معلومة</b> (مدخل)، وحاجة <b>بتنفذ</b> (خرج).</p>
+<h3>مداخل</h3><div class="tbl"><table><tr><th>العنصر</th><th>هو إيه</th></tr>
+<tr><td>Push Button</td><td>زرار بيرجع لوحده لما تسيبه. الأخضر غالباً تشغيل والأحمر إيقاف</td></tr>
+<tr><td>Selector switch</td><td>مفتاح بيفضل على الوضع اللي تسيبه عليه</td></tr>
+<tr><td>Limit switch</td><td>مفتاح حاجة متحركة بتخبطه، زي نهاية مشوار باب</td></tr>
+<tr><td>Inductive sensor</td><td>يحس بالمعدن من غير لمس</td></tr>
+<tr><td>Capacitive sensor</td><td>يحس بمعظم المواد، ومنها السوايل</td></tr>
+<tr><td>Photo sensor</td><td>شعاع ضوء، يحس لما حاجة تقطعه أو تعكسه</td></tr></table></div>
+<p>الحساس أبو 3 أسلاك غالباً: <b>بني</b> موجب، <b>أزرق</b> سالب، <b>أسود</b> الإشارة. راجع الرسمة اللي عليه.</p>
+<h3>مخارج</h3><p><b>لمبة بيان</b> و <b>صفارة</b> و <b>Solenoid valve</b> (فالف يفتح هوا أو مية بالكهرباء) و ريليه وكونتاكتور.</p>
+<h3>الريليه (Relay)</h3><p>مفتاح بيتحرك بالكهرباء. فيه <b>ملف</b> (طرفيه A1 و A2) لما يوصله جهد يبقى مغناطيس ويشد التلامسات: المفتوح يقفل والمقفول يفتح. فكده إشارة صغيرة تتحكم في دايرة تانية.</p>
+<h3>الكونتاكتور (Contactor)</h3><p>ريليه كبير للمواتير. ليه 3 أقطاب قدرة (L1 L2 L3 داخلين و T1 T2 T3 خارجين) وتلامسات مساعدة للتحكم (13-14 مفتوح، 21-22 مقفول).</p>
+<h3>الأوفرلود (Overload)</h3><p>بيحمي الموتور لو سحب تيار عالي مدة طويلة. تلامسه 95-96 مقفول ويفتح عند العطل، و 97-98 مفتوح ويقفل عند العطل.</p>`,
+qz:[q("حساس للمعدن بس:",["Inductive","Photo"],0,""),q("الملف لما يوصله جهد:",["يغيّر حالة التلامسات","يولد كهربا"],0,""),q("حماية الموتور من الحمل الزايد:",["Limit switch","Overload"],1,"")]},
+{id:"f4",n:"د. NO و NC",h:`
+<h2>المفتوح والمقفول</h2>
+<p>كلمة <b>Normally</b> معناها حالة العنصر <b>وانت مش لامسه</b>.</p>
+<div class="tbl"><table><tr><th>النوع</th><th>وانت سايبه</th><th>وانت ضاغط</th></tr><tr><td><b>NO</b></td><td>فاصل</td><td>موصّل</td></tr><tr><td><b>NC</b></td><td>موصّل</td><td>فاصل</td></tr></table></div>
+<h3>ليه الإيقاف NC؟</h3><p>لو سلك زرار الإيقاف اتقطع، الدايرة هتفصل والماكينة تقف، وده أمان. لو كان NO وسلكه اتقطع، هتضغط إيقاف ومش هيحصل حاجة.</p>
+<h3>أهم لخبطة للمبتدئين</h3><p>رمز التلامس جوه البرنامج <b>مش</b> وصف للزرار الحقيقي. الرمز بيسأل عن البت:</p>
+<ul><li><code>-| |-</code> يوصّل لما المدخل <b>ON</b> (واصله جهد).</li><li><code>-|/|-</code> يوصّل لما المدخل <b>OFF</b>.</li></ul>
+<p>زرار إيقاف حقيقي NC: وانت سايبه المدخل <b>ON</b>، ولما تضغط يبقى OFF. عشان كده في البرنامج ترسمه <code>-| |-</code> (مفتوح)!</p>
+<div class="tbl"><table><tr><th>زرار الإيقاف الحقيقي</th><th>ترسمه في البرنامج</th></tr><tr><td>NC (الصح في المصنع)</td><td><code>-| |-</code></td></tr><tr><td>NO (زي أزرار المحاكي في الصفحة)</td><td><code>-|/|-</code></td></tr></table></div>`,
+qz:[q("NO وانت ضاغط عليه:",["موصّل","فاصل"],0,""),q("زرار إيقاف NC حقيقي على P00001، وانت مش ضاغط المدخل:",["ON","OFF"],0,"لأنه موصّل."),q("ترسمه في الـ Ladder:",["-| |-","-|/|-"],0,"البت ON طول ما مفيش إيقاف.")]},
+{id:"f5",n:"هـ. المنطق",h:`
+<h2>AND و OR و NOT</h2>
+<p>كل حاجة يا <b>1</b> (شغال) يا <b>0</b> (مطفي).</p>
+<h3>AND: لازم الاتنين</h3><p>مكبس مبيشتغلش غير لما تضغط بإيديك الاتنين. توالي: <code>--| A |--| B |--( )--</code></p>
+<h3>OR: أي واحد</h3><p>جرس بيرن من باب قدام أو باب ورا. توازي.</p>
+<h3>NOT: العكس</h3><p>لمبة التلاجة تنور لما الباب <b>مش</b> مقفول. تلامس <code>-|/|-</code>.</p>
+<div class="tbl"><table><tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div>
+`,
+qz:[q("1 AND 0 =",["0","1"],0,""),q("1 OR 0 =",["0","1"],1,""),q("NOT 0 =",["0","1"],1,"")]},
+{id:"f6",n:"و. الأعداد",h:`
+<h2>Binary و Hex</h2>
+<p>احنا بنعد بعشرة أرقام (Decimal). الـ PLC بيفهم رقمين بس: 0 و 1 (<b>Binary</b>). الخانة الواحدة اسمها <b>Bit</b>، و 16 بت اسمهم <b>Word</b>.</p>
+<p>كل خانة ليها قيمة ضعف اللي على يمينها: 8 4 2 1. جرّب المربعات اللي فوق.</p>
+
+<h3>Hex</h3><p>كل 4 بتات تتكتب في رمز واحد من 16 رمز:</p>
+<div class="tbl"><table dir="ltr"><tr><th>Decimal</th><td>0…9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><th>Hex</th><td>0…9</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr></table></div>
+<p>ليه يهمك؟ آخر رقم في عنوان <code>P0004A</code> هو رقم البت بالـ Hex، يعني البت رقم 10 في الكلمة 4.</p>`,
+qz:[q("0101 بالعشري:",["5","101","3"],0,"4 + 1."),q("C بالعشري:",["11","12","13"],1,""),q("الـ Word كام بت؟",["8","16"],1,"")]},
+{id:"f7",n:"ز. قراءة دايرة كنترول",h:`
+<h2>دايرة تشغيل وإيقاف موتور</h2>
+<pre>L ---[95-96 OL]---[/ STOP ]---+---[ START ]---+---( KM )--- N
+                              |               |
+                              +---[ KM 13-14]-+</pre>
+<p><code>L</code> و <code>N</code> طرفين التغذية. <code>OL</code> الأوفرلود، و <code>KM</code> ملف الكونتاكتور.</p>
+<h3>اقراها خطوة خطوة</h3><ol><li>وانت سايب كل حاجة: STOP موصّل، START فاصل، فالملف مطفي.</li><li>ضغطت START: التيار يوصل للملف KM فيشتغل والموتور يدور.</li><li>تلامس KM المساعد (13-14) قفل، فبقى فيه طريق تاني.</li><li>سبت START: التيار لسه ماشي من تلامس KM. ده <b>التثبيت الذاتي</b>.</li><li>ضغطت STOP أو الأوفرلود فصل: الطريق اتقطع والملف طفى.</li></ol>
+<h3>نفس الدايرة في الـ PLC</h3><p>الأسلاك بتتحول لبرنامج: START على <code>P00000</code>، و STOP على <code>P00001</code>، والملف KM على <code>P00040</code>. المحاكي هنا أزراره NO، عشان كده الإيقاف مرسوم NC. اضغط وشوف:</p><div data-sim="hold"></div>`,
+qz:[q("مين بيخلي الموتور يفضل شغال بعد ما تسيب START؟",["تلامس KM المساعد","الأوفرلود"],0,""),q("لو الأوفرلود فصل:",["الملف يطفي","مفيش تأثير"],0,"")]}
+];
+LESSONS.splice(1,0,...F);
+LESSONS[0].h=`<h2>ابدأ من هنا</h2><p>الكورس مبيفترضش إنك عارف أي حاجة. ذاكر بالترتيب:</p>
+<ol><li><b>التأسيس (من أ إلى ز):</b> الكمبيوتر، الكهرباء، المكونات، NO و NC، المنطق، الأعداد، دواير الكنترول.</li><li><b>الـ PLC (من 1 إلى 10).</b></li><li><b>معمل التمارين والمشاريع.</b></li></ol>
+<p>متنتقلش للدرس اللي بعده غير لما تحل اختبار الدرس كله صح. التأسيس ياخد حوالي أسبوع، وبعده 4 أسابيع للباقي، بمعدل ساعة في اليوم.</p>`;
+LESSONS[0].qz=[];
+
+
+</script>
+<script>
+const W={};
+const btn=(t,fn,cls)=>{const b=el("button",cls,t);b.type="button";b.onclick=fn;return b};
+const html=(cls,s)=>{const d=el("div",cls);d.innerHTML=s;return d};
+const row=(...k)=>{const d=el("div","tools");d.append(...k);return d};
+const say=()=>{const d=el("div","readout");d.setAttribute("role","status");return d};
+const tick=(fn,ms)=>timers.push(setInterval(fn,ms));
+/* hold-to-press button */
+function hold(t,fn){const b=el("button","push",t);b.type="button";const set=v=>{b.classList.toggle("on",v);fn(v)};
+  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);set(true)};b.onpointerup=b.onpointercancel=()=>set(false);
+  b.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();set(true)}};b.onkeyup=e=>{if(e.key===" "||e.key==="Enter")set(false)};return b}
+function seg(opts,fn,start=0){const g=el("div","seg");opts.forEach((t,i)=>g.append(btn(t,()=>{[...g.children].forEach((c,k)=>c.setAttribute("aria-pressed",k===i));fn(i)})));[...g.children].forEach((c,k)=>c.setAttribute("aria-pressed",k===start));return g}
+function slider(label,min,max,v,fn){const l=el("label","sl"),s=el("input"),o=el("b",null,v);s.type="range";s.min=min;s.max=max;s.value=v;s.oninput=()=>{o.textContent=s.value;fn(+s.value)};l.append(el("span",null,label),s,o);return l}
+/* order-the-steps game */
+function order(host,steps){
+  const done=el("ol"),pool=el("div","pool"),msg=say();let k=0;
+  const start=()=>{k=0;done.textContent="";pool.textContent="";msg.textContent="دوس على الخطوات بالترتيب الصح.";
+    steps.map((s,i)=>[s,i]).sort((a,b)=>(a[1]*7+3)%steps.length-(b[1]*7+3)%steps.length||a[1]-b[1]).reverse().forEach(([s,i])=>{const b=btn(s,()=>{if(i===k){k++;done.append(el("li",null,s));b.remove();msg.textContent=k===steps.length?"ممتاز، الترتيب صح.":"صح، اللي بعدها؟"}else msg.textContent="مش دي دلوقتي. فكّر إيه اللي لازم يحصل قبلها."});pool.append(b)})};
+  host.append(done,pool,msg,row(btn("إعادة",start)));start();
+}
+W.install=h=>order(h,["نزّل الملف من الموقع","فك الضغط (Extract All)","كليك يمين: Run as administrator","دوس Next لحد Finish","افتح XG5000"]);
+W.newproj=h=>order(h,["افتح قائمة Project","اختار New Project","اكتب اسم المشروع","اختار السلسلة XGB والـ CPU","اختار لغة LD ودوس OK"]);
+W.dl=h=>order(h,["افحص البرنامج من الأخطاء","وصّل الكابل واضبط Connection Settings","Connect","خد نسخة من البرنامج القديم (Read)","Write","حوّل لـ RUN وراقب"]);
+W.road=h=>{const g=el("div","cards");[["التأسيس","7 دروس: من الكمبيوتر لحد دواير الكنترول","f1"],["أساسيات PLC","العناوين والتلامسات والتايمرات والعدادات","l1"],["التطبيق","المحاكي والتوصيل العملي","l9"],["المعمل والمشاريع","تمارين بتتصحح لوحدها","lab"]].forEach(([t,d,id],i)=>{const a=el("a","card");a.href="#"+id;a.append(el("small",null,"المرحلة "+(i+1)),el("b",null,t),el("span",null,d));g.append(a)});h.append(g)};
+
+W.circuit=h=>{
+  let on=false,V=24,R=48,blown=false,short=false;
+  const s=html("stage",`<svg viewBox="0 0 420 200" direction="ltr" role="img" aria-label="دايرة: مصدر وفيوز ومفتاح ولمبة">
+  <path class="wire" d="M50 80V40H130M190 40H250M300 40H360V80M360 130V170H50V125"/>
+  <path class="flow" d="M50 80V40H360V170H50V125"/>
+  <rect class="part" x="25" y="80" width="50" height="45" rx="6"/><text x="50" y="108" id="vt"></text>
+  <rect class="part" id="fz" x="130" y="30" width="60" height="20" rx="4"/><text x="160" y="22">فيوز</text>
+  <circle class="dot" cx="250" cy="40" r="5"/><circle class="dot" cx="300" cy="40" r="5"/><line id="arm" class="arm" x1="250" y1="40" x2="300" y2="40"/>
+  <circle id="glow" cx="360" cy="105" r="42"/><circle class="part" cx="360" cy="105" r="25"/><path class="wire" d="M343 88l34 34M377 88l-34 34"/>
+  <path id="sh" class="short" d="M215 40V170"/></svg>`);
+  const out=say(),svg=s.firstElementChild,q=i=>svg.querySelector("#"+i);
+  const draw=()=>{const I=on&&!blown?(short?99:V/R):0;if(on&&(short||I>2)){blown=true}const live=on&&!blown;
+    q("vt").textContent=V+"V";q("arm").setAttribute("transform",on?"":"rotate(-30 250 40)");q("sh").style.display=short?"":"none";q("fz").classList.toggle("bad",blown);
+    svg.classList.toggle("run",live);svg.style.setProperty("--speed",(live?Math.max(.15,1.2/(1+V/R*4)):1)+"s");
+    q("glow").style.opacity=live?Math.min(1,V*V/R/30+.15):0;
+    out.textContent=blown?"الفيوز اتحرق! التيار بقى كبير جداً. دوس «غيّر الفيوز» بعد ما تصلح السبب.":!on?"الدايرة مفتوحة، مفيش تيار.":"التيار = "+V+" ÷ "+R+" = "+(V/R).toFixed(2)+" أمبير، والقدرة = "+(V*V/R).toFixed(1)+" وات"};
+  const sw=btn("المفتاح",()=>{on=!on;sw.setAttribute("aria-pressed",on);draw()});
+  h.append(s,row(sw,btn("اعمل Short circuit",()=>{short=!short;draw()}),btn("غيّر الفيوز",()=>{blown=false;short=false;on=false;sw.setAttribute("aria-pressed",false);draw()})),slider("الجهد (V)",0,48,24,v=>{V=v;draw()}),slider("المقاومة (Ω)",6,200,48,v=>{R=v;draw()}),out,el("p","hint","قلّل المقاومة وزوّد الجهد وشوف سرعة التيار ونور اللمبة. الفيوز هنا 2 أمبير."));draw();
+};
+
+W.parts=h=>{
+  const P=[["Push Button","مدخل",`<rect class="part" x="80" y="80" width="80" height="40" rx="6"/><rect id="mv" class="go" x="100" y="52" width="40" height="28" rx="5"/>`,"الزرار بينزل","الزرار رجع لوحده"],
+  ["Limit switch","مدخل",`<rect class="part" x="60" y="80" width="70" height="50" rx="6"/><line class="arm" x1="125" y1="85" x2="165" y2="55" id="lv"/><circle class="part" cx="168" cy="52" r="9" id="wh"/><rect class="metal" x="185" y="35" width="35" height="35" id="mv"/>`,"الجسم خبط الذراع","مفيش حاجة لامسة"],
+  ["Inductive sensor","مدخل",`<rect class="part" x="30" y="70" width="90" height="36" rx="8"/><circle class="led" cx="50" cy="88" r="6"/><path class="beam" d="M126 70q18 18 0 36M138 62q28 26 0 52"/><rect class="metal" x="170" y="68" width="40" height="40" id="mv"/>`,"حس بالمعدن","مفيش معدن قريب"],
+  ["Photo sensor","مدخل",`<rect class="part" x="20" y="72" width="50" height="34" rx="6"/><circle class="led" cx="35" cy="89" r="5"/><line class="beam" x1="72" y1="89" x2="210" y2="89"/><rect class="part" x="212" y="70" width="12" height="38"/><rect class="metal" x="120" y="20" width="30" height="40" id="mv"/>`,"الشعاع اتقطع","الشعاع واصل"],
+  ["لمبة بيان","خرج",`<circle class="halo" cx="120" cy="80" r="55"/><circle class="part lamp-b" cx="120" cy="80" r="32"/><rect class="part" x="102" y="112" width="36" height="26"/>`,"اللمبة منورة","اللمبة مطفية"],
+  ["Solenoid valve","خرج",`<path class="wire" d="M10 120H230"/><path class="water" d="M10 120H230"/><rect class="part" x="90" y="45" width="60" height="45" rx="6"/><rect class="metal" id="mv" x="110" y="90" width="20" height="45"/>`,"الفالف فتح والمية بتعدي","الفالف مقفول"],
+  ["Relay","خرج",`<rect class="part" x="25" y="80" width="60" height="50"/><text x="55" y="110">A1 A2</text><circle class="dot" cx="130" cy="60" r="5"/><circle class="dot" cx="200" cy="45" r="5"/><circle class="dot" cx="200" cy="105" r="5"/><line class="arm" id="rl" x1="130" y1="60" x2="198" y2="105"/><text x="220" y="42">NO</text><text x="220" y="115">NC</text><text x="120" y="45">COM</text><path class="beam" d="M85 95L150 75"/>`,"الملف شد: NO قفل و NC فتح","الملف مطفي: NC موصّل"]];
+  const info=[["زرار بيرجع لوحده. بنستخدمه للتشغيل والإيقاف."],["مفتاح ميكانيكي بتشغله حاجة متحركة، زي نهاية مشوار مصعد."],["يكشف المعدن من غير لمس، من مسافة صغيرة."],["يكشف أي جسم بيقطع شعاع الضوء، زي علبة على سير."],["بتعرّف العامل حالة الماكينة."],["ملف يحرك صمام فيفتح هوا أو مية."],["مفتاح بيتحرك بالكهرباء، يعزل ويكبّر الإشارة."]];
+  let i=0,a=false;const stage=el("div","stage"),out=say(),kind=el("p","hint");
+  const draw=()=>{const p=P[i];stage.innerHTML=`<svg viewBox="0 0 240 150" direction="ltr" class="${a?"act":""} p${i}">${p[2]}</svg>`;kind.textContent=p[1]+": "+info[i][0];out.textContent=a?p[3]:p[4];act.setAttribute("aria-pressed",a)};
+  const act=btn("شغّل / اقفل",()=>{a=!a;draw()},"pri");
+  h.append(seg(P.map(p=>p[0]),k=>{i=k;a=false;draw()}),stage,kind,row(act),out);draw();
+};
+
+W.nonc=h=>{
+  let type=1,press=false,cut=false;
+  const stage=el("div","stage"),out=say();
+  const draw=()=>{const closed=type===0?press:!press,bit=closed&&!cut;
+    stage.innerHTML=`<svg viewBox="0 0 420 150" direction="ltr" class="${bit?"run":""}"><path class="wire" d="M30 80H120M180 80H300"/><path class="flow" d="M30 80H300"/><text x="45" y="65">+24V</text>
+    <circle class="dot" cx="120" cy="80" r="5"/><circle class="dot" cx="180" cy="80" r="5"/><line class="arm" x1="115" x2="185" y1="${closed?80:type?105:52}" y2="${closed?80:type?105:52}"/><line class="arm" x1="150" x2="150" y1="25" y2="${closed?80:type?105:52}"/><rect class="go" x="132" y="${press?28:14}" width="36" height="14" rx="3"/>
+    ${cut?'<path class="short" d="M225 62l18 36M243 62l-18 36"/>':""}<rect class="part" x="300" y="55" width="95" height="50" rx="6"/><circle class="led" cx="315" cy="80" r="6"/><text x="355" y="85">P00001</text><text x="150" y="135">${type?"زرار NC":"زرار NO"}</text></svg>`;
+    out.innerHTML=`<b>بت المدخل P00001 = ${bit?"ON":"OFF"}</b><br><span class="chip ${bit?"ok":""}">-| |- ${bit?"موصّل":"فاصل"}</span> <span class="chip ${bit?"":"ok"}">-|/|- ${bit?"فاصل":"موصّل"}</span>`};
+  h.append(seg(["زرار NO","زرار NC"],i=>{type=i;draw()},1),stage,row(hold("اضغط وماتسيبش",v=>{press=v;draw()}),btn("اقطع / صلّح السلك",()=>{cut=!cut;draw()})),out,el("p","hint","جرّب تقطع السلك في الحالتين. مع NC المدخل بيقع OFF فالماكينة تقف، ومع NO مش هتعرف إن السلك مقطوع."));draw();
+};
+
+W.gates=h=>{
+  let g=0,A=0,B=0;const out=say(),tb=el("div","tbl");
+  const fn=[(a,b)=>a&b,(a,b)=>a|b,a=>a^1];
+  const draw=()=>{const y=fn[g](A,B),rows=g===2?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];bb.hidden=g===2;
+    ba.textContent="A = "+A;bb.textContent="B = "+B;ba.classList.toggle("on",!!A);bb.classList.toggle("on",!!B);
+    tb.innerHTML="<table dir='ltr'><tr><th>A</th>"+(g===2?"":"<th>B</th>")+"<th>Y</th></tr>"+rows.map(r=>`<tr class="${r[0]===A&&(g===2||r[1]===B)?"hl":""}">${r.map(x=>"<td>"+x+"</td>").join("")}<td>${fn[g](...r)}</td></tr>`).join("")+"</table>";
+    out.innerHTML=`<span class="lamp ${y?"on":""}">Y = ${y}</span>`};
+  const ba=btn("",()=>{A^=1;draw()},"push"),bb=btn("",()=>{B^=1;draw()},"push");
+  h.append(seg(["AND","OR","NOT"],i=>{g=i;draw()}),row(ba,bb),out,tb);draw();
+};
+
+W.word=h=>{
+  const bits=Array(16).fill(0),g=el("div","bits"),out=say(),goal=el("p","hint");let target=13;
+  const draw=()=>{const n=bits.reduce((a,x)=>a*2+x,0);[...g.children].forEach((c,i)=>{c.firstChild.textContent=bits[i];c.classList.toggle("on",!!bits[i])});
+    out.textContent="Decimal = "+n+"  |  Hex = "+n.toString(16).toUpperCase().padStart(4,"0");goal.textContent=n===target?"عملت "+target+" صح!":"تحدي: شغّل البتات اللي تعمل الرقم "+target};
+  bits.forEach((_,i)=>{const b=btn("",()=>{bits[i]^=1;draw()});b.append(el("b"),el("small",null,15-i));b.setAttribute("aria-label","بت "+(15-i));g.append(b)});
+  h.append(g,out,goal,row(btn("تحدي جديد",()=>{target=(target*37+11)%256;bits.fill(0);draw()}),btn("صفّر",()=>{bits.fill(0);draw()})));draw();
+};
+
+W.motor=h=>{
+  let start=false,stop=false,ol=false,km=false,a=0;
+  const s=html("stage",`<svg viewBox="0 0 480 190" direction="ltr"><path class="wire" id="w" d="M20 50H460M180 50V120H300V50"/>
+  <g class="lbl"><text x="20" y="38">L</text><text x="462" y="38">N</text></g>
+  <g id="g1"><rect class="part" x="50" y="35" width="55" height="30" rx="5"/><text x="77" y="55">OL</text></g>
+  <g id="g2"><rect class="part" x="118" y="35" width="55" height="30" rx="5"/><text x="145" y="55">STOP</text></g>
+  <g id="g3"><rect class="part" x="205" y="35" width="70" height="30" rx="5"/><text x="240" y="55">START</text></g>
+  <g id="g4"><rect class="part" x="205" y="105" width="70" height="30" rx="5"/><text x="240" y="125">KM</text></g>
+  <g id="g5"><circle class="part" cx="390" cy="50" r="22"/><text x="390" y="55">KM</text></g>
+  <circle class="part" cx="390" cy="135" r="34"/><g id="rot"><path class="blade" d="M390 135l-6-28h12zM390 135l27 10-6 10zM390 135l-21 20-6-10z"/></g><text x="390" y="187">M</text></svg>`);
+  const out=say(),q=i=>s.querySelector("#"+i);
+  const draw=()=>{const pre=!ol&&!stop;km=pre&&(start||km);
+    [["g1",!ol],["g2",pre],["g3",pre&&start],["g4",pre&&km],["g5",km]].forEach(([i,v])=>q(i).classList.toggle("en",v));
+    out.textContent=ol?"الأوفرلود فصل. اعمل Reset الأول.":km?(start?"START مضغوط والملف KM شغال.":"سبت START والموتور مستمر عن طريق تلامس KM."):"الموتور واقف."};
+  h.append(s,row(hold("START",v=>{start=v;draw()}),hold("STOP",v=>{stop=v;draw()}),btn("عطل أوفرلود",()=>{ol=true;draw()}),btn("Reset",()=>{ol=false;draw()})),out);
+  tick(()=>{if(km){a=(a+18)%360;q("rot").setAttribute("transform",`rotate(${a} 390 135)`)}},50);draw();
+};
+
+W.scan=h=>{
+  let inp=0,img=0,res=0,outp=0,k=-1,auto=false;
+  const stage=el("div","flowsteps"),out=say();
+  const N=["1. قراءة المداخل","2. تنفيذ البرنامج","3. تحديث المخارج"];
+  const draw=()=>{stage.innerHTML=N.map((n,i)=>`<div class="${i===k?"on":""}"><b>${n}</b><span>${[`المدخل الحقيقي ${inp} ← الصورة ${img}`,`P00040 = P00000 → ${res}`,`اللمبة الحقيقية ${outp}`][i]}</span></div>`).join("");out.innerHTML=`<span class="lamp ${outp?"on":""}">P00040</span>`};
+  const next=()=>{k=(k+1)%3;if(k===0)img=inp;if(k===1)res=img;if(k===2)outp=res;draw()};
+  const sw=btn("المفتاح P00000",()=>{inp^=1;sw.setAttribute("aria-pressed",!!inp);draw()});
+  const au=btn("تشغيل تلقائي",()=>{auto=!auto;au.setAttribute("aria-pressed",auto)});
+  h.append(row(sw,btn("الخطوة التالية",next,"pri"),au),stage,out,el("p","hint","غيّر المفتاح وامشي خطوة خطوة: اللمبة مش بتتغير غير لما الدورة توصل للخطوة 3."));tick(()=>{if(auto)next()},900);draw();
+};
+
+W.addr=h=>{
+  let w=0,b=0;const g=el("div","bits"),out=say();
+  const draw=()=>{const hx=b.toString(16).toUpperCase(),a="P"+String(w).padStart(4,"0")+hx;[...g.children].forEach((c,i)=>c.classList.toggle("on",15-i===b));
+    out.innerHTML=`<big dir="ltr">${a}</big><br>المنطقة P، الكلمة رقم ${w}، البت ${hx} (يعني رقم ${b}). `+(w<4?"في وحدة XBC-H الأساسية ده نطاق المداخل.":"ده نطاق المخارج وما بعده.")};
+  for(let i=15;i>=0;i--){const x=btn("",()=>{b=i;draw()});x.append(el("b",null,i.toString(16).toUpperCase()),el("small",null,i));g.append(x)}
+  h.append(seg(["كلمة 0 (مداخل)","كلمة 4 (مخارج)"],i=>{w=i*4;draw()}),g,out);draw();
+};
+
+W.tank=h=>{
+  let level=40,pump=false,lo=20,hi=80,use=1,scans=0,inc=0,incp=0,hld=false,last=false;
+  const s=html("stage",`<svg viewBox="0 0 300 180" direction="ltr"><rect class="part" x="100" y="20" width="100" height="140"/><rect id="wt" class="liquid" x="102" width="96"/><line id="hl" class="mark" x1="90" x2="210"/><line id="ll" class="mark" x1="90" x2="210"/><text id="ht" x="235"></text><text id="lt" x="235"></text><circle class="part" id="pm" cx="50" cy="40" r="20"/><text x="50" y="45">P</text><path class="wire" d="M70 40H100"/></svg>`);
+  const out=say(),q=i=>s.querySelector("#"+i),y=v=>160-v*1.4;
+  const draw=()=>{q("wt").setAttribute("y",y(level));q("wt").setAttribute("height",level*1.4);[["h",hi],["l",lo]].forEach(([n,v])=>{q(n+"l").setAttribute("y1",y(v));q(n+"l").setAttribute("y2",y(v));q(n+"t").setAttribute("y",y(v)+4);q(n+"t").textContent=v});q("pm").classList.toggle("lit",pump);out.textContent="D00000 = "+Math.round(level)+"  |  الطلمبة "+(pump?"شغالة":"واقفة")};
+  tick(()=>{if(level<lo)pump=true;if(level>=hi)pump=false;level=Math.max(0,Math.min(100,level+(pump?2.5:0)-use*.8));draw()},150);
+  const c=say(),count=()=>c.textContent="INC (بدون P): "+inc+"   |   INCP (مع P): "+incp;
+  tick(()=>{if(hld){inc++;if(!last)incp++}last=hld;count()},100);
+  h.append(s,slider("حد التشغيل",5,45,20,v=>{lo=v;draw()}),slider("حد الإيقاف",55,95,80,v=>{hi=v;draw()}),slider("سحب المياه",0,2,1,v=>{use=v}),out,el("h4",null,"الفرق بين INC و INCP"),row(hold("اضغط وماتسيبش",v=>{hld=v})),c);draw();count();
+};
+
+W.fault=h=>{
+  const C=[["لمبة المدخل على الـ PLC مش منورة لما تضغط الزرار.",["البرنامج","توصيل المدخل أو الـ COM","تغذية الحمل"],1],["لمبة الخرج على الـ PLC منورة بس الموتور مش بيدور.",["دايرة الحمل: فيوز أو كونتاكتور أو تغذية","الزرار","اسم المشروع"],0],["الخرج في المراقبة بيشتغل ويطفي من غير سبب واضح.",["الكابل","نفس الخرج مكتوب في سطرين","شاشة اللابتوب"],1],["البرنامج مكتوب بس مفيش أي خرج بيشتغل، ولمبة RUN مطفية.",["الـ PLC في وضع STOP","الحساس بايظ","التايمر كبير"],0]];
+  let i=0;const q=el("p"),opts=el("div","pool"),msg=say();
+  const draw=()=>{const c=C[i];q.textContent="عطل "+(i+1)+" من "+C.length+": "+c[0];opts.textContent="";msg.textContent="تدوّر فين الأول؟";c[1].forEach((t,k)=>opts.append(btn(t,()=>msg.textContent=k===c[2]?"تشخيص صح.":"لأ، فكّر الإشارة وقفت فين.")))};
+  h.append(q,opts,msg,row(btn("العطل التالي",()=>{i=(i+1)%C.length;draw()},"pri")));draw();
+};
+
+W.wiring=h=>{
+  let sen=0,com=0,det=false;const stage=el("div","stage"),out=say();
+  const draw=()=>{const good=sen===com,on=good&&det;
+    stage.innerHTML=`<svg viewBox="0 0 420 170" direction="ltr" class="${on?"run":""}"><rect class="part" x="20" y="55" width="100" height="45" rx="8"/><text x="70" y="82">${sen?"NPN":"PNP"}</text><circle class="led ${det?"lit":""}" cx="35" cy="77" r="5"/>
+    <path class="wire" d="M120 77H290M345 105V145H250"/><path class="flow" d="M120 77H290"/><text x="205" y="65">أسود (إشارة)</text><rect class="part" x="290" y="45" width="110" height="60" rx="6"/><circle class="led ${on?"lit":""}" cx="305" cy="75" r="6"/><text x="355" y="70">P00000</text><text x="345" y="95">COM</text><text x="215" y="150">${com?"+24V":"0V"}</text></svg>`;
+    out.textContent=!good?"التوصيل غلط: مفيش فرق جهد على المدخل، مش هيشتغل. غيّر الـ COM.":det?"الحساس شايف الجسم والمدخل ON.":"التوصيل صح. قرّب جسم من الحساس."};
+  const d=btn("قرّب / ابعد الجسم",()=>{det=!det;d.setAttribute("aria-pressed",det);draw()},"pri");
+  h.append(row(el("span",null,"الحساس:"),seg(["PNP","NPN"],i=>{sen=i;draw()}),el("span",null,"الـ COM على:"),seg(["0V","+24V"],i=>{com=i;draw()})),stage,row(d),out);draw();
+};
+
+W.find=h=>{
+  const T=[["F3","تلامس مفتوح"],["F4","تلامس مغلق"],["F9","ملف خرج"],["F10","تعليمة"],["Shift+F3","SET"],["Shift+F4","RST"],["TON","تأخير تشغيل"],["TOFF","تأخير فصل"],["CTU","عداد لفوق"],["MOV","نقل قيمة"],["ADD","جمع"],["P","مداخل ومخارج"],["M","ريليه داخلي"],["K","ريليه محتفظ"],["D","سجل بيانات"]];
+  const i=el("input"),l=el("div","cards");i.type="search";i.id="find";i.placeholder="ابحث: تايمر، F9، SET";i.setAttribute("aria-label","بحث");
+  const draw=()=>{l.textContent="";const v=i.value.trim().toLowerCase();T.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(v)).forEach(([k,d])=>{const c=el("div","card");c.append(el("b",null,k),el("span",null,d));l.append(c)});if(!l.children.length)l.append(el("p",null,"مفيش نتيجة، جرّب كلمة تانية."))};
+  i.oninput=draw;h.append(i,l);draw();
+};
+
+/* place each widget right after the lesson title */
+const PLACE={l0:["road","خريطة الكورس"],f1:["install","رتّب خطوات التثبيت"],f2:["circuit","دايرة حية: العب في الجهد والمقاومة"],f3:["parts","استكشف المكونات"],f4:["nonc","جرّب NO و NC بإيدك"],f5:["gates","جرّب البوابات"],f6:["word","كوّن الأرقام بالبتات"],f7:["motor","الدايرة وهي شغالة"],l1:["scan","دورة المسح خطوة خطوة"],l2:["newproj","رتّب خطوات المشروع الجديد"],l3:["addr","مفكك العناوين"],l8:["tank","خزان بيتحكم فيه البرنامج"],l9:["fault","دور فني الصيانة"],l10:["wiring","وصّل الحساس صح"],ref:["find","دليل البحث السريع"]};
+LESSONS.forEach(l=>{const p=PLACE[l.id];if(p)l.h=l.h.replace("</h2>",`</h2><section class="widget"><h3>${p[1]}</h3><div data-w="${p[0]}"></div></section>`)});
+{const l=LESSONS.find(x=>x.id==="l9");l.h+=`<section class="widget"><h3>رتّب خطوات التنزيل على الـ PLC</h3><div data-w="dl"></div></section>`}
+
+</script>
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=load("xg-done",{}),checks=load("xg-chk",[]),timers=[];
+const DEVS=[P0,P1,P2,Y0,Y1,Y2,M0,"M00001",T0,T1,T2,C0];
+
+function drawRung(r){
+  const row=el("div","rung"),br=el("div","br"),cs=[];
+  const contact=c=>{const x=el("div","c"+(c.nc?" nc":""));x.append(el("b",null,c.d),el("i"),el("i"),el("u"),el("u"));return x};
+  r.br.forEach(b=>{const line=el("div","row"),items=b.map(c=>({c,e:contact(c),w:el("span","w")}));items.forEach(i=>line.append(i.w,i.e));const end=el("span","w");line.append(end);br.append(line);cs.push({items,end})});
+  const tail=r.tail.map(c=>({c,e:contact(c),w:el("span","w")}));
+  row.append(br);tail.forEach(i=>row.append(i.w,i.e));
+  const last=el("span","w");last.style.minWidth="40px";
+  const o=r.out,out=el("div","out");row.append(last,out);
+  const paint=s=>{
+    let any=false;const through=(list,power)=>{list.forEach(i=>{i.w.classList.toggle("live",power);const p=i.c.nc?!s.bit[i.c.d]:!!s.bit[i.c.d];i.e.classList.toggle("pass",p);i.e.children[3].classList.toggle("live",power);power=power&&p;i.e.children[4].classList.toggle("live",power)});return power};
+    cs.forEach(b=>{const p=through(b.items,true);b.end.classList.toggle("live",p);any=any||p});
+    const res=through(tail,any);last.classList.toggle("live",res);
+    let t=(o.t==="OUT"?"( ) ":o.t+" ")+o.d;
+    if(o.t==="TON"||o.t==="TOFF")t+=" "+o.p+"  ["+Math.floor((s.t[o.d]?.v||0)/100)+"]";
+    if(o.t==="CTU")t+=" "+o.p+"  ["+(s.c[o.d]?.v||0)+"]";
+    out.textContent=t;out.classList.toggle("pass",res);
+  };
+  return{row,paint};
+}
+
+function makeSim(host,getProg,names,editor){
+  host.textContent="";host.className="sim";
+  let s=newState(),momentary=true,paints=[];
+  const io=el("div","io"),lamps=el("div","io"),lad=el("div","ladder"),ed=el("div");
+  const btns=[P0,P1,P2].map(d=>{
+    const b=el("button","inp",d);b.type="button";
+    const set=v=>{s.bit[d]=v;b.classList.toggle("on",v);b.setAttribute("aria-pressed",v);step(0)};
+    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);set(momentary?true:!s.bit[d])};
+    b.onpointerup=b.onpointercancel=()=>{if(momentary)set(false)};
+    b.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();set(momentary?true:!s.bit[d])}};
+    b.onkeyup=e=>{if(momentary&&(e.key===" "||e.key==="Enter"))set(false)};
+    io.append(b);return{b,set};
+  });
+  const mode=el("label");const cb=el("input");cb.type="checkbox";mode.append(cb," ثبّت المدخل (مفتاح بدل زرار)");mode.style.direction="rtl";
+  cb.onchange=()=>{momentary=!cb.checked;if(momentary)btns.forEach(x=>x.set(false))};
+  const rst=el("button",null,"Reset");rst.onclick=()=>{s=newState();btns.forEach(x=>{x.b.classList.remove("on")});step(0)};
+  const bar=el("div","io");bar.append(mode,rst);
+  const lampEls=[Y0,Y1,Y2].map(d=>{const l=el("span","lamp",(names?.[d]||"لمبة")+" "+d);lamps.append(l);return[d,l]});
+  const scope=el("div","scope");host.append(io,bar,lamps,lad,scope,ed);
+  const SIG=[P0,P1,Y0,Y1,Y2];let hist=[];
+  function trace(){const used=SIG.filter(d=>getProg().some(r=>r.out.d===d||r.tail.some(c=>c.d===d)||r.br.some(b=>b.some(c=>c.d===d))));
+    hist.push(used.map(d=>!!s.bit[d]));if(hist.length>100)hist.shift();
+    scope.innerHTML='<small>مخطط الإشارات (آخر 10 ثواني)</small><svg viewBox="0 0 470 '+used.length*26+'" direction="ltr">'+used.map((d,k)=>{const y=k*26+20;return'<text x="0" y="'+y+'">'+d+'</text><polyline class="'+(d.startsWith("P0004")?"o":"i")+'" points="'+hist.map((h,t)=>{const v=y-(h[k]?15:0);return(70+t*4)+","+v+" "+(74+t*4)+","+v}).join(" ")+'"/>'}).join("")+"</svg>"}
+  function render(){
+    lad.textContent="";paints=getProg().map(r=>{const x=drawRung(r);lad.append(x.row);return x.paint});
+    ed.textContent="";if(editor)editor(ed,()=>{s=newState();btns.forEach(x=>x.b.classList.remove("on"));render()});
+    step(0);
+  }
+  function step(dt){scan(getProg(),s,dt);paints.forEach(p=>p(s));lampEls.forEach(([d,l])=>l.classList.toggle("on",!!s.bit[d]))}
+  render();timers.push(setInterval(()=>{step(100);trace()},100));trace();
+  return{render};
+}
+
+function lab(host){
+  const blank=()=>[R([[C(P0)]],[],"OUT",Y0)];
+  let store=load("xg-lab",{}),solved=load("xg-solved",{}),cur=0,prog;
+  const pick=el("div","io"),desc=el("p"),sim=el("div"),act=el("div","io"),msg=el("div");msg.setAttribute("role","status");
+  pick.style.direction=act.style.direction="rtl";pick.style.justifyContent=act.style.justifyContent="flex-start";
+  const keep=()=>{store[cur]=prog;save("xg-lab",store)};
+  const opt=(vals,v,fn,label)=>{const s=el("select");s.setAttribute("aria-label",label);vals.forEach(x=>{const o=el("option",null,x[1]??x);o.value=x[0]??x;s.append(o)});if(Array.isArray(vals[0]))s.value=v;else s.value=v;s.onchange=()=>fn(s.value);return s};
+  function editor(box,redo){
+    const upd=()=>{keep();msg.textContent="";redo()};
+    const btn=(t,fn)=>{const b=el("button",null,t);b.onclick=()=>{fn();upd()};return b};
+    prog.forEach((r,n)=>{
+      const row=el("div","edit");row.append(el("b",null,"سطر "+(n+1)));
+      const grp=(list,c,i,canDel)=>{const g=el("span","grp");
+        g.append(opt([["0","| |"],["1","|/|"]],c.nc?"1":"0",v=>{c.nc=v==="1";upd()},"نوع التلامس"),opt(DEVS,c.d,v=>{c.d=v;upd()},"عنوان التلامس"));
+        if(canDel)g.append(btn("×",()=>list.splice(i,1)));return g};
+      r.br.forEach((b,bi)=>{if(bi)row.append("OR");row.append("(");b.forEach((c,i)=>row.append(grp(b,c,i,b.length>1)));row.append(btn("+",()=>b.push(C(P1))));if(r.br.length>1)row.append(btn("حذف الفرع",()=>r.br.splice(bi,1)));row.append(")")});
+      row.append(btn("+ توازي",()=>r.br.push([C(Y0)])));
+      r.tail.forEach((c,i)=>row.append("AND",grp(r.tail,c,i,true)));
+      row.append(btn("+ توالي",()=>r.tail.push(C(P1,1))),"→");
+      const o=r.out;
+      row.append(opt(["OUT","SET","RST","TON","TOFF","CTU"],o.t,v=>{o.t=v;if(v==="TON"||v==="TOFF"){o.d=T0;o.p=30}else if(v==="CTU"){o.d=C0;o.p=5}else if(v!=="RST"&&/^[TC]/.test(o.d))o.d=Y0;upd()},"نوع الخرج"));
+      const allowed=o.t==="TON"||o.t==="TOFF"?[T0,T1,T2]:o.t==="CTU"?[C0]:o.t==="RST"?DEVS.slice(3):[Y0,Y1,Y2,M0,"M00001"];
+      row.append(opt(allowed,o.d,v=>{o.d=v;upd()},"عنوان الخرج"));
+      if(["TON","TOFF","CTU"].includes(o.t)){const p=el("input");p.type="number";p.min=1;p.value=o.p;p.setAttribute("aria-label","القيمة");p.onchange=()=>{o.p=Math.max(1,+p.value||1);upd()};row.append(p)}
+      if(prog.length>1)row.append(btn("حذف السطر",()=>prog.splice(n,1)));
+      box.append(row);
+    });
+    box.append(btn("+ سطر جديد",()=>prog.push(R([[C(P1)]],[],"OUT",Y1))));
+  }
+  let view;
+  function choose(i){
+    cur=i;prog=store[i]||blank();desc.textContent=CH[i].d;msg.textContent="";
+    [...pick.children].forEach((b,k)=>{b.className=k===i?"pri":"";b.textContent=CH[k].t+(solved[k]?" ✓":"")});
+    view.render();
+  }
+  CH.forEach((c,i)=>{const b=el("button",null,c.t);b.onclick=()=>choose(i);pick.append(b)});
+  const g=el("button","pri","صحّح");g.onclick=()=>{
+    const r=grade(prog,CH[cur]);
+    if(r.ok){solved[cur]=1;save("xg-solved",solved);choose(cur);msg.textContent="✅ صح! نفّذها دلوقتي على XG5000.";if(Object.keys(solved).length===CH.length)mark("lab")}
+    else msg.textContent="❌ لسه. في الخطوة "+r.step+" من الاختبار، والمدخلات الـ ON: "+(r.inp.join(" و ")||"ولا واحد")+"، المفروض "+r.o+" يكون "+(r.want?"ON":"OFF")+".";
+  };
+  const clr=el("button",null,"امسح وابدأ من جديد");clr.onclick=()=>{delete store[cur];save("xg-lab",store);choose(cur)};
+  act.append(g,clr);host.append(pick,desc,sim,act,msg);
+  prog=store[0]||blank();view=makeSim(sim,()=>prog,null,editor);choose(0);
+}
+
+function mark(id){done[id]=1;save("xg-done",done);nav()}
+function cur(){const i=LESSONS.findIndex(l=>l.id===location.hash.slice(1));return i<0?0:i}
+function nav(){
+  const n=$("#nav");n.textContent="";
+  LESSONS.forEach((l,i)=>{const gh={l0:"البداية",f1:"التأسيس",l1:"الـ PLC",lab:"تطبيق ومراجعة"}[l.id];if(gh)n.append(el("h5",null,gh));const a=el("a",(i===cur()?"on ":"")+(done[l.id]?"done":""),l.n);a.href="#"+l.id;n.append(a)});
+  const graded=LESSONS.filter(l=>l.qz.length||l.id==="lab"),k=graded.filter(l=>done[l.id]).length;
+  $("#prog").style.width=k/graded.length*100+"%";$("#progt").textContent="خلصت "+k+" من "+graded.length;
+  const on=n.querySelector("a.on");if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft+=on.getBoundingClientRect().left-n.getBoundingClientRect().left-20;
+}
+function show(){
+  timers.forEach(clearInterval);timers=[];
+  const i=cur(),l=LESSONS[i],m=$("#main");m.innerHTML=l.h;
+  m.querySelectorAll("[data-sim]").forEach(h=>{const k=h.dataset.sim;makeSim(h,()=>SIMS[k],NAMES[k])});
+  const lb=$("[data-lab]",m);if(lb)lab(lb);
+  m.querySelectorAll("[data-chk] input").forEach((c,k)=>{c.checked=!!checks[k];c.onchange=()=>{checks[k]=c.checked;save("xg-chk",checks)}});
+  m.querySelectorAll("[data-w]").forEach(h=>W[h.dataset.w](h));
+  const g=l.id[0]==="f"?"التأسيس":/^l\d/.test(l.id)&&l.id!=="l0"?"أساسيات وتطبيق PLC":l.id==="l0"?"المقدمة":"المعمل والمشاريع";
+  m.prepend(el("div","kicker",g+"  •  "+(i+1)+" من "+LESSONS.length));
+  if(l.qz.length){
+    m.append(el("h3",null,"اختبر نفسك"));const got={};
+    l.qz.forEach((x,n)=>{const d=el("div","q"),fb=el("small");fb.setAttribute("role","status");d.append(el("div",null,x.t));
+      x.o.forEach((o,j)=>{const b=el("button",null,o);b.onclick=()=>{d.querySelectorAll("button").forEach(z=>z.className="");b.className=j===x.a?"ok":"no";fb.textContent=j===x.a?"صح. "+x.e:"حاول تاني.";got[n]=j===x.a;if(l.qz.every((_,k)=>got[k]))mark(l.id)};d.append(b)});
+      d.append(fb);m.append(d)});
+  }
+  const f=el("div","foot");[[i-1,"→ السابق"],[i+1,"التالي ←"]].forEach(([k,t])=>{if(LESSONS[k]){const a=el("button",k>i?"pri":null,t);a.onclick=()=>{location.hash=LESSONS[k].id;scrollTo(0,0)};f.append(a)}else f.append(el("span"))});
+  m.append(f);nav();
+}
+addEventListener("hashchange",show);show();
+
+</script>
+
+</body>
+</html>
